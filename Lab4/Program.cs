@@ -36,20 +36,24 @@ using System.Text;
 
 // ДЕМОНСТРАЦИЯ ДИФФИ-ХЕЛЛМАНА - MOMENTO DOS
 
-if (args.Length == 1 && args[0] == "alice")
-{
-    Console.WriteLine("Я Алиса");
-    return;
-}
+// Простое
 
+const int p = 11;
+var g = HelperFuncs.FindPrimitiveRoots(p).First(); // 2
 
+const int firstPrivateExponent = 3;
+const int secondPrivateExponent = 4;
 
+var firstPublicValue = HelperFuncs.ModPow(g, firstPrivateExponent, p);
+var secondPublicValue = HelperFuncs.ModPow(g, secondPrivateExponent, p);
 
+var firstSharedSecret = HelperFuncs.ModPow(secondPublicValue, firstPrivateExponent, p);
+var secondSharedSecret = HelperFuncs.ModPow(firstPublicValue, secondPrivateExponent, p);
 
-
-
-
-
+Console.WriteLine($"Общие параметры: p = {p}, g = {g}");
+Console.WriteLine($"Алиса: отправила {firstPublicValue}, получила секрет {firstSharedSecret}");
+Console.WriteLine($"Боб: отправил {secondPublicValue}, получил секрет {secondSharedSecret}");
+Console.WriteLine($"Секреты совпали: {firstSharedSecret == secondSharedSecret}");
 
 
 
