@@ -6,7 +6,7 @@ using CryptoLab3;
 using RandomNumberGenerator = System.Security.Cryptography.RandomNumberGenerator;
 
 const string peerCommand = "dh-peer";
-const string secretMessage = "Ой!";
+const string secretMessage = "";
 
 try
 {
@@ -98,7 +98,8 @@ static async Task RunBobAsync()
     {
         byte[] iv = await ReadHexAsync(Console.In);
         byte[] ciphertext = await ReadHexAsync(Console.In);
-        var context = new CipherContext(cipher, key, EncryptionMode.Cbc, PaddingScheme.Pkcs7, iv);
+        var context = new CipherContext(cipher, key, EncryptionMode.
+        Pcbc, PaddingScheme.Pkcs7, iv);
         
         byte[] message = await context.DecryptAsync(ciphertext);
 
